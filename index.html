@@ -2,7 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes, maximum-scale=5">
+  
+  <!-- Mobile Web App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tejashwini">
+  <meta name="theme-color" content="#06070a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
   
   <!-- SEO Meta Tags -->
   <title>Tejashwini — 3D Generalist & Video Editor | Portfolio</title>
@@ -115,13 +123,13 @@
   <div class="mobile-drawer-overlay" id="drawer-overlay"></div>
   <aside class="mobile-nav-drawer" id="mobile-drawer">
     <div>
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem;">
-        <div class="brand-title" style="font-size: 1.2rem; font-weight: 800; font-family: var(--font-display);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <div class="brand-title" style="font-size: 0.5rem; font-weight: 800; font-family: var(--font-display);">
           TEJASHWINI
         </div>
         <button class="modal-close-btn" id="close-drawer-btn" style="position: static;" aria-label="Close menu">✕</button>
       </div>
-      <nav style="display: flex; flex-direction: column; gap: 1.5rem;">
+      <nav style="display: flex; flex-direction: column; gap: 0.5rem;">
         <a href="#hero" class="mobile-nav-link nav-link">01. Overview</a>
         <a href="#about" class="mobile-nav-link nav-link">02. About Me</a>
         <a href="#portfolio" class="mobile-nav-link nav-link">03. Showcase & Showreel</a>
@@ -209,42 +217,8 @@
 
           </div>
 
-          <!-- Right Column: Interactive 3D Card Showcase -->
-          <div class="hero-interactive-card">
-            <div class="card-3d-wrapper" id="showreel-trigger" role="button" tabindex="0" aria-label="Play Tejashwini Master Showreel">
-              <div class="card-preview-thumb">
-                <img src="assets/images/showreel-cover.jpg" alt="Master Showreel Master Frame" loading="eager">
-                <span class="card-pill-tag">FEATURED SHOWREEL</span>
-                <div class="card-hover-overlay" style="opacity: 0.9; background: rgba(6, 7, 10, 0.4);">
-                  <div class="showreel-center-play" style="width: 60px; height: 60px;">
-                    <svg class="play-svg" style="width: 22px; height: 22px;" viewBox="0 0 24 24">
-                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-              <div class="card-info-row">
-                <div>
-                  <h3 class="card-info-title">2025/2026 Master Reel</h3>
-                  <p class="card-info-subtitle">CGI • Motion Graphics • Commercial Edit</p>
-                </div>
-                <span class="tag-pill" style="color: var(--accent-cyan); border-color: rgba(0, 242, 254, 0.3);">4K 60FPS</span>
-              </div>
-              <div class="card-interactive-hint">
-                <svg class="hint-3d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                  <polyline points="2 17 12 22 22 17"></polyline>
-                  <polyline points="2 12 12 17 22 12"></polyline>
-                </svg>
-                <span>Click to play master reel preview</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Bottom Scroll Guide -->
+          
+        <!-- Bottom Scroll Guide -->
       <a href="#about" class="scroll-indicator" aria-label="Scroll to About Section">
         <div class="mouse-scroll-icon"></div>
         <span>SCROLL DOWN</span>
@@ -277,7 +251,7 @@
           <div class="about-visual-column">
             <div class="about-portrait-frame">
               <div class="portrait-inner">
-                <img src="assets/images/tejashwini-portrait.jpg" alt="Tejashwini — 3D Generalist & Video Editor" loading="lazy">
+                <img src="assets/images/tejashwini-portrait V2.png" alt="Tejashwini — 3D Generalist & Video Editor" loading="lazy">
               </div>
               
               <!-- Floating Software Badges -->
@@ -405,7 +379,6 @@
                 <h3 class="showreel-title">Tejashwini — Master Motion & 3D Showreel</h3>
                 <p class="showreel-desc">A high-energy compilation of 3D renders, commercial edits, and VFX sequences.</p>
               </div>
-              <span class="btn btn-secondary" style="padding: 0.6rem 1.4rem; font-size: 0.85rem; pointer-events: none;">Watch Reel (90s)</span>
             </div>
           </div>
         </div>
@@ -646,7 +619,7 @@
                 </div>
                 <div class="direct-details">
                   <span>Direct Email (Click to Copy)</span>
-                  <strong>tejashwini.vfx@gmail.com</strong>
+                  <strong>tejuraju50@gmail.com</strong>
                 </div>
               </a>
 
@@ -810,9 +783,9 @@
         <div>
           <h4 class="footer-heading">Availability & Status</h4>
           <ul class="footer-links">
-            <li><span style="color: #34d399;">● Available for Q3/Q4</span></li>
+            <li><span style="color: #d33434;">● Presently under pressure</span></li>
             <li><span>Remote Worldwide</span></li>
-            <li><a href="mailto:tejashwini.vfx@gmail.com">tejashwini.vfx@gmail.com</a></li>
+            <li><a href="mailto:tejuraju50@gmail.com">tejuraju50@gmail.com</a></li>
           </ul>
         </div>
 
@@ -919,6 +892,7 @@
   <!-- Application Scripts -->
   <script src="js/three-scene.js"></script>
   <script src="js/cursor.js"></script>
+  <script src="js/mobile-optimizations.js"></script>
   <script src="js/app.js"></script>
 
 </body>
