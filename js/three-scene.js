@@ -1,7 +1,7 @@
 /**
  * TEJASHWINI PORTFOLIO — THREE.JS 3D INTERACTIVE HERO SCENE
  * Generates an interactive iridescent geometric artifact & particle network
- * with smooth mouse tracking, camera parallax, and scroll reaction.
+ * with smooth mouse/touch tracking, camera parallax, and mobile-optimized responsiveness.
  */
 
 (function () {
@@ -21,7 +21,7 @@
   );
   camera.position.z = 7;
 
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -32,10 +32,23 @@
   const mainGroup = new THREE.Group();
   scene.add(mainGroup);
 
-  // Offset main group slightly to the right for balanced composition with hero text
-  const isMobile = window.innerWidth <= 768;
-  mainGroup.position.x = isMobile ? 0 : 1.2;
-  mainGroup.position.y = isMobile ? -0.5 : 0;
+  function adjustLayoutForScreen() {
+    const isMobile = window.innerWidth <= 768;
+    const isSmallPhone = window.innerWidth <= 480;
+
+    if (isSmallPhone) {
+      mainGroup.scale.set(0.68, 0.68, 0.68);
+      mainGroup.position.set(0, -0.3, 0);
+    } else if (isMobile) {
+      mainGroup.scale.set(0.8, 0.8, 0.8);
+      mainGroup.position.set(0, -0.4, 0);
+    } else {
+      mainGroup.scale.set(1, 1, 1);
+      mainGroup.position.set(1.2, 0, 0);
+    }
+  }
+
+  adjustLayoutForScreen();
 
   // 1. Central Complex Torus Knot / Organic Artifact
   const torusKnotGeo = new THREE.TorusKnotGeometry(1.3, 0.38, 128, 32, 2, 3);
@@ -76,7 +89,7 @@
   mainGroup.add(ringMesh);
 
   // 4. Floating Particle Dust Network
-  const particleCount = 180;
+  const particleCount = window.innerWidth <= 768 ? 100 : 180;
   const particleGeo = new THREE.BufferGeometry();
   const positions = new Float32Array(particleCount * 3);
   const colors = new Float32Array(particleCount * 3);
@@ -103,7 +116,7 @@
   particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
   const particleMat = new THREE.PointsMaterial({
-    size: 0.045,
+    size: window.innerWidth <= 768 ? 0.035 : 0.045,
     vertexColors: true,
     transparent: true,
     opacity: 0.65,
@@ -129,18 +142,28 @@
   cyanLight.position.set(0, 5, 4);
   scene.add(cyanLight);
 
-  // Mouse Interactivity
+  // Mouse & Touch Interactivity
   let mouseX = 0;
   let mouseY = 0;
   let targetX = 0;
   let targetY = 0;
 
-  window.addEventListener('mousemove', (e) => {
+  function updatePointerPos(clientX, clientY) {
     const windowHalfX = window.innerWidth / 2;
     const windowHalfY = window.innerHeight / 2;
-    mouseX = (e.clientX - windowHalfX) * 0.001;
-    mouseY = (e.clientY - windowHalfY) * 0.001;
+    mouseX = (clientX - windowHalfX) * 0.001;
+    mouseY = (clientY - windowHalfY) * 0.001;
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    updatePointerPos(e.clientX, e.clientY);
   });
+
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 0) {
+      updatePointerPos(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
 
   // Scroll Interactivity
   let scrollY = window.scrollY;
@@ -156,9 +179,7 @@
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
 
-    const isMob = window.innerWidth <= 768;
-    mainGroup.position.x = isMob ? 0 : 1.2;
-    mainGroup.position.y = isMob ? -0.5 : 0;
+    adjustLayoutForScreen();
   });
 
   // Animation Loop
@@ -170,7 +191,7 @@
     const elapsedTime = clock.getElapsedTime();
 
     if (!prefersReducedMotion) {
-      // Lerp mouse coordinates
+      // Lerp pointer coordinates
       targetX += (mouseX - targetX) * 0.05;
       targetY += (mouseY - targetY) * 0.05;
 

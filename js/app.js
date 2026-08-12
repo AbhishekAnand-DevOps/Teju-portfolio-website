@@ -181,7 +181,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const showreelTrigger = document.getElementById('showreel-trigger');
   if (showreelTrigger && showreelModal) {
-    showreelTrigger.addEventListener('click', () => {
+    showreelTrigger.addEventListener('click', (event) => {
+      const youtubeUrl = showreelTrigger.getAttribute('href');
+      if (youtubeUrl) {
+        event.preventDefault();
+        window.open(youtubeUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
       showreelModal.classList.add('open');
       document.body.style.overflow = 'hidden';
       // Trigger canvas visualizer
@@ -287,11 +294,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (budgetInput && budgetDisplay) {
     function updateBudgetEstimator() {
       const val = parseInt(budgetInput.value, 10);
-      let formatted = `$${val.toLocaleString()}`;
+      let formatted = `₹${val.toLocaleString()}`;
       let timeline = '1-2 Weeks';
 
       if (val >= 10000) {
-        formatted = '$10,000+ (Full Commercial)';
+        formatted = '₹10,000+ (Full Commercial)';
         timeline = '4-6 Weeks';
       } else if (val >= 5000) {
         timeline = '3-4 Weeks';
@@ -381,7 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeMobileMenu);
   if (drawerOverlay) drawerOverlay.addEventListener('click', closeMobileMenu);
 
-  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+  document.querySelectorAll('#mobile-drawer a').forEach((link) => {
     link.addEventListener('click', closeMobileMenu);
   });
 
