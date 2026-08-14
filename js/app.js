@@ -454,4 +454,74 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // --------------------------------------------------------------------------
+  // 11. SCROLL REVEAL & STAGGER ENGINE
+  // --------------------------------------------------------------------------
+  const revealElements = document.querySelectorAll('.scroll-reveal');
+  const staggerContainers = document.querySelectorAll('.stagger-reveal');
+
+  // Dynamically apply staggered transition delays to child elements of a stagger-reveal container
+  staggerContainers.forEach((container) => {
+    const children = container.querySelectorAll('.scroll-reveal');
+    children.forEach((child, index) => {
+      const step = parseFloat(container.getAttribute('data-stagger-step')) || 0.12;
+      const baseDelay = parseFloat(container.getAttribute('data-stagger-delay')) || 0;
+      child.style.transitionDelay = `${baseDelay + (index * step)}s`;
+    });
+  });
+
+  const revealOptions = {
+    root: null,
+    rootMargin: '0px 0px -60px 0px',
+    threshold: 0.08
+  };
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal-active');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, revealOptions);
+
+  revealElements.forEach((el) => {
+    revealObserver.observe(el);
+  });
+
+  // --------------------------------------------------------------------------
+  // 12. PORTRAIT IMAGE SCROLL REVEAL (JS FALLBACK FOR SCROLL-DRIVEN ANIMATION)
+  // --------------------------------------------------------------------------
+  const portraitFrame = document.querySelector('.about-portrait-frame');
+  const portraitImg = document.querySelector('.about-portrait-frame .portrait-inner img');
+  
+  if (portraitFrame && portraitImg) {
+    // Only run the JS-driven scroll reveal if the browser does NOT support native CSS scroll-driven animations
+    if (!CSS.supports('animation-timeline', 'view()')) {
+      const portraitRevealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const ratio = entry.intersectionRatio;
+          // Map visibility ratio to animation progress (0 to 1)
+          // Reach full opacity and reveal when 60% of the image frame is visible in viewport
+          const progress = Math.min(1, ratio / 0.6);
+          
+          portraitImg.style.opacity = progress;
+          portraitImg.style.transform = `scale(${0.92 + (progress * 0.08)}) translateY(${(1 - progress) * 80}px)`;
+          portraitImg.style.clipPath = `inset(${(1 - progress) * 40}% 0px 0px 0px)`;
+        });
+      }, {
+        root: null,
+        threshold: Array.from({ length: 101 }, (_, i) => i / 100) // 100 steps for ultra-smooth transition
+      });
+      
+      // Initialize fallback styles dynamically
+      portraitImg.style.opacity = '0';
+      portraitImg.style.transform = 'scale(0.92) translateY(80px)';
+      portraitImg.style.clipPath = 'inset(40% 0px 0px 0px)';
+      portraitImg.style.transition = 'none'; // Disable standard CSS transitions so scroll updates are instant and smooth
+      
+      portraitRevealObserver.observe(portraitFrame);
+    }
+  }
 });
